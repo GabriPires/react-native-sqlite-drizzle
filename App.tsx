@@ -1,5 +1,6 @@
 import { drizzle } from 'drizzle-orm/expo-sqlite'
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator'
+import { useDrizzleStudio } from 'expo-drizzle-studio-plugin'
 import * as SQLite from 'expo-sqlite'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
@@ -7,11 +8,12 @@ import migrations from './drizzle/migrations'
 import { Home } from './src/app/home'
 
 const DATABASE_NAME = 'database.db'
-const expo = SQLite.openDatabaseSync(DATABASE_NAME)
-const db = drizzle(expo)
+const expoDB = SQLite.openDatabaseSync(DATABASE_NAME)
+const db = drizzle(expoDB)
 
 export default function App() {
   const { success, error } = useMigrations(db, migrations)
+  useDrizzleStudio(expoDB)
 
   if (error) {
     return (

@@ -14,6 +14,7 @@
     "babel-preset-expo": "~54.0.0",
     "drizzle-orm": "^0.44.7",
     "expo": "~54.0.25",
+    "expo-drizzle-studio-plugin": "^0.2.1",
     "expo-sqlite": "~16.0.9",
     "expo-status-bar": "~3.0.8",
     "react": "19.1.0",
